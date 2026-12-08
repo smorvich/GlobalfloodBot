@@ -10,7 +10,7 @@ from aiogram.filters import Command
 from aiogram.types import ChatPermissions, InlineKeyboardMarkup, InlineKeyboardButton
 
 # ================= НАСТРОЙКИ =================
-BOT_TOKEN = "9210311891:AAFsRk3sPxlqbui_nXncyTBs0tysWfTxtVE" 
+BOT_TOKEN = "os.getenv("BOT_TOKEN")" 
 MAIN_ADMIN_ID = 5241820292
 SECRET_PASSWORD = "Vympel" 
 CONTACT_MAIN = "@zaraza_20020"
