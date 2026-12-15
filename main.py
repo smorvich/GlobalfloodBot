@@ -187,16 +187,16 @@ async def global_handler(message: types.Message):
                     await message.answer(f"✅ {country}: {param} = {val}")
                 return
 elif text.startswith("/addcountry") and message.from_user.id == MAIN_ADMIN_ID:
-    args = text[len("/addcountry"):].strip()
-    if not args: return await message.answer("⚠️ Формат: /addcountry [Страна]")
-    new_country = args
-    if new_country not in allowed_countries_db["list"]:
+        args = text[len("/addcountry"):].strip()
+        if not args: return await message.answer("⚠️ Формат: /addcountry [Страна]")
+        new_country = args
+        if new_country not in allowed_countries_db["list"]:
         allowed_countries_db["list"].append(new_country)
         save_json(ALLOWED_COUNTRIES_FILE, allowed_countries_db)
         await message.answer(f"✅ Страна {new_country} добавлена в белый список!")
-    else:
+        else:
         await message.answer("Эта страна уже есть в списке.")
-    return 
+        return 
 elif text.startswith("/collect") and message.from_user.id == MAIN_ADMIN_ID:
                 args = text[len("/collect"):].strip().split()
                 if len(args) >= 2:
