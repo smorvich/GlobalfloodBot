@@ -68,7 +68,6 @@ if not allowed_countries_db:
     allowed_countries_db = {"list": list(DEFAULT_STATS.keys())}
     save_json(ALLOWED_COUNTRIES_FILE, allowed_countries_db)
 
-# Автоматически добавляем все страны из базы в разрешенные
 for c in DEFAULT_STATS.keys():
     if c not in allowed_countries_db["list"]:
         allowed_countries_db["list"].append(c)
@@ -186,18 +185,20 @@ async def global_handler(message: types.Message):
                     custom_stats_db[country][param] = val; save_json(STATS_FILE, custom_stats_db)
                     await message.answer(f"✅ {country}: {param} = {val}")
                 return
+
             elif text.startswith("/addcountry") and message.from_user.id == MAIN_ADMIN_ID:
                 args = text[len("/addcountry"):].strip()
                 if not args: return await message.answer("⚠️ Формат: /addcountry [Страна]")
                 new_country = args
                 if new_country not in allowed_countries_db["list"]:
-                allowed_countries_db["list"].append(new_country)
-            save_json(ALLOWED_COUNTRIES_FILE, allowed_countries_db)
-            await message.answer(f"✅ Страна {new_country} добавлена в белый список!")
+                    allowed_countries_db["list"].append(new_country)
+                    save_json(ALLOWED_COUNTRIES_FILE, allowed_countries_db)
+                    await message.answer(f"✅ Страна {new_country} добавлена в белый список!")
                 else:
-                await message.answer("Эта страна уже есть в списке.")
-                    return
-elif text.startswith("/collect") and message.from_user.id == MAIN_ADMIN_ID:
+                    await message.answer("Эта страна уже есть в списке.")
+                return
+            
+            elif text.startswith("/collect") and message.from_user.id == MAIN_ADMIN_ID:
                 args = text[len("/collect"):].strip().split()
                 if len(args) >= 2:
                     amount = parse_amount(args[-1]); country = resolve_country(" ".join(args[:-1]))
