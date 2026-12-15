@@ -4,6 +4,7 @@ import json
 import os
 import random
 import time
+from country_data import DEFAULT_STATS
 from datetime import datetime, timedelta
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
@@ -33,12 +34,6 @@ COOLDOWN_FILE = "cooldowns.json"
 
 BAD_WORDS = ["рашк", "пиндос", "хохл", "америкос", "чурк", "хач", "жид", "нигг", "фашист", "нацист"]
 ABBREVIATIONS = {"днр": "Донецкая Народная Республика", "лнр": "Луганская Народная Республика", "рф": "Россия", "сша": "Соединенные Штаты Америки", "кнр": "Китай"}
-
-DEFAULT_STATS = {
-    "Россия": {"население": "146 млн", "экономика": 1800, "армия": 1100, "территория": "17.1 млн км²"},
-    "Соединенные Штаты Америки": {"население": "334 млн", "экономика": 2500, "армия": 1300, "территория": "9.8 млн км²"},
-    "Китай": {"население": "1.4 млрд", "экономика": 1800, "армия": 2000, "территория": "9.5 млн км²"},
-}
 
 def load_json(file):
     if os.path.exists(file):
